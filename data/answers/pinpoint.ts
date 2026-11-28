@@ -2,6 +2,18 @@ import { GameAnswer } from "@/types/game";
 
 export const pinpointAnswers: GameAnswer[] = [
   {
+    sequence: "#942",
+    date: "2026-11-28",
+    answer: "Parts of a submarine.",
+    clues: ["Fin The tall structure on top of a submarine, also called the sail or fin.", "Airlock A sealed chamber that lets crew move between areas at different pressures.", "Ballast tanks Tanks flooded or emptied with water to control a submarine's buoyancy.", "Periscope A tube with mirrors that lets a submerged vessel see the surface.", "Diving planes (to go underwater) Hinged control surfaces that steer a submarine up or down."],
+    clueHint: `<p>Here is how each clue relates to that word:<br>
+<strong>Fin The tall structure on top of a submarine, also called the sail or fin.:</strong> Fin The tall structure on top of a submarine, also called the sail or fin. relates to the answer "Parts of a submarine.".<br>
+<strong>Airlock A sealed chamber that lets crew move between areas at different pressures.:</strong> Airlock A sealed chamber that lets crew move between areas at different pressures. relates to the answer "Parts of a submarine.".<br>
+<strong>Ballast tanks Tanks flooded or emptied with water to control a submarine's buoyancy.:</strong> Ballast tanks Tanks flooded or emptied with water to control a submarine's buoyancy. relates to the answer "Parts of a submarine.".<br>
+<strong>Periscope A tube with mirrors that lets a submerged vessel see the surface.:</strong> Periscope A tube with mirrors that lets a submerged vessel see the surface. relates to the answer "Parts of a submarine.".<br>
+<strong>Diving planes (to go underwater) Hinged control surfaces that steer a submarine up or down.:</strong> Diving planes (to go underwater) Hinged control surfaces that steer a submarine up or down. relates to the answer "Parts of a submarine.".</p>`,
+  },
+  {
     sequence: "#941",
     date: "2026-11-27",
     answer: "Category: Pinpoint 941 — Different ways to score points in sports.",
