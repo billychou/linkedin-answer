@@ -2,6 +2,14 @@ import { GameAnswer } from "@/types/game";
 
 export const crossclimbAnswers: GameAnswer[] = [
   {
+    sequence: "#942",
+    date: "2026-11-28",
+    answer: "GOLD \u2192 HOLD \u2192 HOLE \u2192 HOSE \u2192 ROSE \u2192 RUSE \u2192 RUSH",
+    clues: ["Don't sell yet, as stocks", "Damage in an old sock, often", "Tube for spraying water", "Red flower, or a past-tense verb", "Sly and deceptive tactic"],
+    clueHint: `<p>Word ladder from <strong>GOLD</strong> to <strong>RUSH</strong>:<br>
+GOLD → HOLD → HOLE → HOSE → ROSE → RUSE → RUSH</p>`,
+  },
+  {
     sequence: "#941",
     date: "2026-11-27",
     answer: "NERD \u2192 NEED \u2192 FEED \u2192 FEEL \u2192 PEEL \u2192 PEEK \u2192 GEEK",
