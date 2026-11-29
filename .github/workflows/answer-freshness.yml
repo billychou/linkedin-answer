@@ -1,7 +1,8 @@
 # 答案新鲜度哨兵：所有更新任务跑完后，检查 7 款游戏今天是否都有新答案。
 # 缺失时自动开/更新告警 issue（label: data-alert），全部恢复后自动关闭。
 #
-# UTC 13:30 = 北京时间 21:30，晚于全部游戏的兜底重跑（最晚 13:00 UTC）。
+# UTC 13:30 = 北京时间 21:30。各游戏更新现为每 2 小时一轮（见 update-*.yml），
+# 正常情况下此时当日答案已齐；GitHub 调度延迟时本检查同样顺延，仍按 UTC 当日核对。
 
 name: Answer Freshness Sentinel
 
@@ -70,7 +71,7 @@ jobs:
                   issue_number: existing.number,
                   body: `✅ 7/7 游戏当日均有新答案，覆盖恢复正常（run: ${runUrl}），自动关闭。`,
                 });
-                await github.rest.issues.updateIssue({
+                await github.rest.issues.update({
                   owner: context.repo.owner,
                   repo: context.repo.repo,
                   issue_number: existing.number,
