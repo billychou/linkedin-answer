@@ -2,6 +2,18 @@ import { GameAnswer } from "@/types/game";
 
 export const pinpointAnswers: GameAnswer[] = [
   {
+    sequence: "#943",
+    date: "2026-11-29",
+    answer: "Words that come before \"board\"",
+    clues: ["Card A stiff, thick paper material made from pressed fibers.", "Key The row of keys you type on, on a computer or piano.", "Bill A large outdoor sign used for advertising.", "Skate A short board with wheels that you ride standing up.", "Back to the drawing A flat board artists and designers work on; 'back to the drawing board' means start over."],
+    clueHint: `<p>Here is how each clue relates to that word:<br>
+<strong>Card A stiff, thick paper material made from pressed fibers.:</strong> Card A stiff, thick paper material made from pressed fibers. relates to the answer "Words that come before "board"".<br>
+<strong>Key The row of keys you type on, on a computer or piano.:</strong> Key The row of keys you type on, on a computer or piano. relates to the answer "Words that come before "board"".<br>
+<strong>Bill A large outdoor sign used for advertising.:</strong> Bill A large outdoor sign used for advertising. relates to the answer "Words that come before "board"".<br>
+<strong>Skate A short board with wheels that you ride standing up.:</strong> Skate A short board with wheels that you ride standing up. relates to the answer "Words that come before "board"".<br>
+<strong>Back to the drawing A flat board artists and designers work on; 'back to the drawing board' means start over.:</strong> Back to the drawing A flat board artists and designers work on; 'back to the drawing board' means start over. relates to the answer "Words that come before "board"".</p>`,
+  },
+  {
     sequence: "#942",
     date: "2026-11-28",
     answer: "Parts of a submarine.",
