@@ -2,6 +2,14 @@ import { GameAnswer } from "@/types/game";
 
 export const crossclimbAnswers: GameAnswer[] = [
   {
+    sequence: "#943",
+    date: "2026-11-29",
+    answer: "WHITE \u2192 WHINE \u2192 SHINE \u2192 SHIRE \u2192 SHARE \u2192 SHALE \u2192 WHALE",
+    clues: ["Complain childishly", "Be bright, like the sun", "Word ending the names of many British counties (and one US state)", "Unit of a company's stock", "Sedimentary rock that splits easily into sheets"],
+    clueHint: `<p>Word ladder from <strong>WHITE</strong> to <strong>WHALE</strong>:<br>
+WHITE → WHINE → SHINE → SHIRE → SHARE → SHALE → WHALE</p>`,
+  },
+  {
     sequence: "#942",
     date: "2026-11-28",
     answer: "GOLD \u2192 HOLD \u2192 HOLE \u2192 HOSE \u2192 ROSE \u2192 RUSE \u2192 RUSH",
