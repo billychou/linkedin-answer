@@ -1,7 +1,12 @@
 # 每日定时抓取当日 Mini Sudoku 答案并自动提交到 main（复用 update-answer-reusable.yml）。
 #
-# GitHub Actions 的 cron 使用 UTC 时间：
-#   0 9 UTC = 北京时间 17:00；13:00 UTC 为兜底重跑（源站发布较晚时）。
+# GitHub Actions 的 cron 使用 UTC 时间：每 2 小时的奇数小时跑一轮（:05 档，
+# 与其他游戏的偶数小时档错开，且避开整点高峰）。
+#   GitHub 调度器近几周持续延迟 8-10 小时，固定两档（9:00/13:00 UTC）导致当日
+#   答案要到北京时间次日凌晨才落库。加密后延迟态下总有实际运行落在源站发布
+#   当日谜题（05:00 UTC）之后的 05:00-10:00 UTC（北京 13:00-18:00）窗口内，
+#   当日下午即可更新；调度准点时 9:05 UTC（北京 17:05）档照常兜底。
+#   脚本幂等：无新数据时直接跳过、不产生提交。
 # 定时触发只在默认分支 (main) 上生效；合入本文件后才会开始按计划运行。
 # Mini Sudoku 需要 DASHSCOPE_API_KEY（AI 生成 clueHint；未配置时脚本自动降级为模板）。
 
@@ -9,8 +14,7 @@ name: Daily Mini Sudoku Data Update
 
 on:
   schedule:
-    - cron: "0 9 * * *"
-    - cron: "0 13 * * *"
+    - cron: "5 1-23/2 * * *"
   workflow_dispatch:
 
 permissions:

@@ -1,7 +1,7 @@
 # 每日答案更新的可复用 workflow。
 #
 # 由各游戏的调度 workflow（如 update-queens.yml）通过 workflow_call 触发：
-#   1. 运行对应抓取脚本并自动提交数据变更；
+#   1. 运行对应抓取脚本并自动提交数据变更（push 冲突时自动 rebase 重试）；
 #   2. 成功时自动关闭该游戏的历史告警 issue；
 #   3. 失败时自动开告警 issue（去重）并可选推送 webhook。
 #
@@ -78,7 +78,19 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "${{ inputs.data_file }}"
           git commit -m "chore(data): auto-update ${{ inputs.game }} answer $(date -u +%Y-%m-%d)"
-          git push origin main
+          # 调度延迟时多个游戏的 workflow 会成批并发跑，同时 push main 会触发
+          # non-fast-forward 拒绝（见 2026-11-23 的失败 run）；rebase 后重试。
+          tries=0
+          until git push origin main; do
+            tries=$((tries+1))
+            if [ "$tries" -ge 3 ]; then
+              echo "::error::git push 重试 3 次仍失败，放弃"
+              exit 1
+            fi
+            echo "push 被拒绝，rebase 最新 main 后重试（$tries/3）..."
+            git pull --rebase origin main
+            sleep 10
+          done
           echo "changed=true" >> "$GITHUB_ENV"
 
       - name: Ping IndexNow (Bing/Yandex instant crawl)
@@ -112,7 +124,7 @@ jobs:
                 issue_number: issue.number,
                 body: `✅ 更新已恢复正常（run: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}），自动关闭。`,
               });
-              await github.rest.issues.updateIssue({
+              await github.rest.issues.update({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
                 issue_number: issue.number,
