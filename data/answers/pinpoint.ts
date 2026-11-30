@@ -2,6 +2,18 @@ import { GameAnswer } from "@/types/game";
 
 export const pinpointAnswers: GameAnswer[] = [
   {
+    sequence: "#944",
+    date: "2026-11-30",
+    answer: "percussion instruments",
+    clues: ["Triangle", "Claves", "Rattle", "Cowbell", "Snare drum"],
+    clueHint: `<p>Here is how each clue relates to that word:<br>
+<strong>Triangle:</strong> Triangle relates to the answer "percussion instruments".<br>
+<strong>Claves:</strong> Claves relates to the answer "percussion instruments".<br>
+<strong>Rattle:</strong> Rattle relates to the answer "percussion instruments".<br>
+<strong>Cowbell:</strong> Cowbell relates to the answer "percussion instruments".<br>
+<strong>Snare drum:</strong> Snare drum relates to the answer "percussion instruments".</p>`,
+  },
+  {
     sequence: "#943",
     date: "2026-11-29",
     answer: "Words that come before \"board\"",
