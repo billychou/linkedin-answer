@@ -2,6 +2,12 @@ import { GameAnswer } from "@/types/game";
 
 export const queensAnswers: GameAnswer[] = [
   {
+    sequence: "#944",
+    date: "2026-11-30",
+    answer: "R1C4, R2C6, R3C3, R4C5, R5C1, R6C7, R7C2",
+    clueHint: `<p>Place one queen in every row, column and colored region so no two queens touch, even diagonally. Today's positions: <strong>R1C4, R2C6, R3C3, R4C5, R5C1, R6C7, R7C2</strong>.</p>`,
+  },
+  {
     sequence: "#943",
     date: "2026-11-29",
     answer: "R1C6, R2C1, R3C7, R4C5, R5C3, R6C8, R7C4, R8C9, R9C2",
