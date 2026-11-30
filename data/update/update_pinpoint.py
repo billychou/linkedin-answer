@@ -20,12 +20,14 @@
 特性:
     - 自动抓取最新的 Pinpoint 答案和线索
     - 答案优先使用 DOM 结构化提取（兼容三代页面格式），避免把答案后面的解说段落
-      一起抓进来导致 answer 偏长/不准确
+      一起抓进来导致 answer 偏长/不准确；并剥掉 "Category: Pinpoint NNN — " 栏目前缀
+    - 线索优先从线索卡片 <summary data-clue-card> 提取纯线索词，排除 2026-11 新增的
+      悬停解说 <p data-clue-fallback>，避免把 "线索词 + 解说" 混在一起
     - 提取结果做清洗（压缩空白、去掉首尾标点与 emoji）并校验长度，异常时直接报错
       而不是写入脏数据
     - 使用 AI 生成简洁的 clueHint（解释每个线索与答案的关系），无 API key 时自动 fallback
     - --repair 模式可审计并修正历史数据（截断污染、补全残缺、统一引号/emoji、
-      修正错误答案），并同步清理 clueHint 中的脏答案
+      修正错误答案、剥离线索中混入的解说文本），并同步清理 clueHint 中的脏答案/脏线索
     - 自动更新 data/answers/pinpoint.ts 文件
 """
 
@@ -47,6 +49,10 @@ TODAY_PAGE_URL = f"{BASE_URL}/#todays-answer"
 # 历史数据中最长的合法答案约 110 字符；超过该阈值基本可以判定混入了解说文本
 MAX_ANSWER_LEN = 140
 
+# 合法线索词最长约 35 字符（如 "Diving planes (to go underwater)"）；
+# 超过该阈值基本可以判定把线索卡片下的解说文本(<p data-clue-fallback>)一起抓进来了
+MAX_CLUE_LEN = 60
+
 # 详情页标题形如:
 #   新格式: <h3>🏁 Category: Pinpoint 835</h3>（答案在随后 <p> 的 <strong> 内）
 #   旧格式: <h3>✅ Category: Pinpoint 721 — Things seen at a beach</h3>（答案在标题内）
@@ -63,6 +69,13 @@ _EDGE_EMOJI_RE = re.compile(
     r"|[\U0001F000-\U0001FAFF\u2190-\u21FF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D\s]+$"
 )
 
+# 部分页面的答案节点自带栏目前缀，如:
+#   <strong>Category: Pinpoint 941 — Different ways to score points in sports.</strong>
+# 需要把 "Category: Pinpoint 941 — " 这类前缀剥掉，只保留真正的答案
+_CATEGORY_PREFIX_RE = re.compile(
+    r"^Category\s*:?\s*Pinpoint\s*#?\d+\s*(?:[—–\-]\s*)?", re.I
+)
+
 TS_PREFIX = """import { GameAnswer } from "@/types/game";
 
 export const pinpointAnswers: GameAnswer[] = """
@@ -72,12 +85,16 @@ REPAIR_FETCH_DELAY = 0.3  # 每次抓取详情页后的间隔，避免对站点�
 
 
 def _clean_answer(raw: str) -> str:
-    """规整提取到的答案文本: 压缩空白、去掉首尾的标点与 emoji。"""
+    """规整提取到的答案文本: 压缩空白、去掉首尾的标点与 emoji、剥掉栏目前缀。"""
     if not raw:
         return ""
     text = re.sub(r"\s+", " ", raw).strip()
     text = _EDGE_EMOJI_RE.sub("", text)
     text = text.strip(" \t-–—:：|•·")
+    # 剥掉 "Category: Pinpoint 941 — " 这类栏目前缀（仅在剥离后仍有内容时）
+    stripped = _CATEGORY_PREFIX_RE.sub("", text).strip(" \t-–—:：|•·")
+    if stripped:
+        text = stripped
     return text.strip()
 
 
@@ -262,10 +279,43 @@ def _fetch_html(url: str) -> str:
     return resp.text
 
 
+def _parse_clues_from_dom(soup: BeautifulSoup) -> list[str]:
+    """
+    从新版线索卡片结构提取 5 个纯线索词（不含解说文本）。
+
+    2026-11 起页面的线索卡片结构为:
+        <details name="home-pinpoint-hints">
+          <summary data-clue-card="true" data-clue-index="clue1">
+            <span>#1</span><span>Card</span>          ← 线索词
+          </summary>
+          <p data-clue-fallback="true">A stiff, ...</p> ← 解说（悬停/点按提示，必须排除）
+        </details>
+    只取 <summary> 内去掉 "#N" 序号后的 <span> 文本；<p data-clue-fallback>
+    里的解说永远不参与拼接。旧版页面没有这些属性时返回 []，由调用方走正则兜底。
+    """
+    indexed: list[tuple[int, str]] = []
+    for summary in soup.select('summary[data-clue-card="true"]'):
+        idx_match = re.search(r"(\d+)", summary.get("data-clue-index") or "")
+        order = int(idx_match.group(1)) if idx_match else len(indexed) + 1
+        words = []
+        for span in summary.find_all("span", recursive=False):
+            t = span.get_text(" ", strip=True)
+            if t and not re.fullmatch(r"#\s*\d+", t):
+                words.append(t)
+        word = _clean_answer(" ".join(words))
+        if word:
+            indexed.append((order, word))
+    indexed.sort(key=lambda x: x[0])
+    return [w for _, w in indexed]
+
+
 def _parse_clues_and_latest_link(html: str) -> tuple[list[str], str | None, int | None]:
     """从首页 HTML 解析 5 个 Clues 与最新一期的详情页链接、期号。"""
     soup = BeautifulSoup(html, "html.parser")
     text = soup.get_text(separator=" ", strip=True)
+
+    # 优先 DOM 结构化提取（只含线索词，不会混入解说文本）
+    dom_clues = _parse_clues_from_dom(soup)
 
     # 期号：Pinpoint 639 Clues 或 Today's LinkedIn Pinpoint #639
     num_match = re.search(r"Pinpoint\s*#?(\d+)\s+Clues", text, re.I) or re.search(
@@ -273,23 +323,28 @@ def _parse_clues_and_latest_link(html: str) -> tuple[list[str], str | None, int 
     )
     pinpoint_number = int(num_match.group(1)) if num_match else None
 
-    # 5 个线索： #1 xxx #2 xxx ... #5 xxx
-    clues_match = re.search(
-        r"# 1\s*(.+?)\s*# 2\s*(.+?)\s*# 3\s*(.+?)\s*# 4\s*(.+?)\s*# 5\s*(.+?)(?=\s*(?:###|Answer|Pinpoint|$))",
-        text,
-        re.DOTALL | re.I,
-    )
-    if clues_match:
-        clues = [c.strip() for c in clues_match.groups()]
+    if len(dom_clues) == 5:
+        clues = dom_clues
     else:
-        # 备选：按 #1..#5 逐段取下一段文本
-        clues = []
-        for i in range(1, 6):
-            pat = re.compile(
-                rf"#{i}\s*(.+?)(?=\s*#(?:{i + 1}|\d+)|$)", re.DOTALL | re.I
-            )
-            m = pat.search(text)
-            clues.append(m.group(1).strip() if m else "")
+        # 兜底（旧版页面无线索卡片结构）：从扁平化文本按 #1..#5 切分。
+        # 注意该路径在新版页面会把解说文本一起抓进来，因此仅在 DOM 提取失败时使用。
+        # 5 个线索： #1 xxx #2 xxx ... #5 xxx
+        clues_match = re.search(
+            r"# 1\s*(.+?)\s*# 2\s*(.+?)\s*# 3\s*(.+?)\s*# 4\s*(.+?)\s*# 5\s*(.+?)(?=\s*(?:###|Answer|Pinpoint|$))",
+            text,
+            re.DOTALL | re.I,
+        )
+        if clues_match:
+            clues = [c.strip() for c in clues_match.groups()]
+        else:
+            # 备选：按 #1..#5 逐段取下一段文本
+            clues = []
+            for i in range(1, 6):
+                pat = re.compile(
+                    rf"#{i}\s*(.+?)(?=\s*#(?:{i + 1}|\d+)|$)", re.DOTALL | re.I
+                )
+                m = pat.search(text)
+                clues.append(m.group(1).strip() if m else "")
 
     # 最新详情页链接：第一个指向 /linkedin-pinpoint-answer/pinpoint-数字/ 的链接
     detail_path = None
@@ -414,6 +469,14 @@ def get_today_pinpoint() -> TodayPinpoint:
             raise ValueError("未在详情页解析到 Answer 文本")
         raise ValueError(
             f"解析到的 Answer 异常偏长({len(answer)} chars)，疑似混入解说文本，拒绝写入: {answer[:200]!r}"
+        )
+
+    long_clues = [c for c in clues if len(c) > MAX_CLUE_LEN]
+    if long_clues:
+        ic(f"Polluted clues: {long_clues}")
+        raise ValueError(
+            f"解析到的 Clue 异常偏长({len(long_clues[0])} chars)，疑似混入解说文本，"
+            f"拒绝写入: {long_clues[0][:200]!r}"
         )
 
     return TodayPinpoint(
@@ -595,15 +658,17 @@ def repair_history(
     """
     审计并修复历史答案数据。
 
-    对每条记录重新抓取详情页并解析答案，与已存值对比后分类处置:
-      - 格式差异/污染尾巴/被截断/内容错录 → 更新为页面解析值
-      - clueHint 中引用的旧答案同步替换
+    对每条记录重新抓取详情页并解析答案与线索，与已存值对比后分类处置:
+      - 答案: 格式差异/污染尾巴/被截断/内容错录 → 更新为页面解析值
+      - 线索: 新版页面线索卡片带解说文本(<p data-clue-fallback>)，历史抓取把
+        "线索词 + 解说" 混在了一起 → 用 DOM 提取的纯线索词替换
+      - clueHint 中引用的旧答案/旧线索同步替换
     默认只预览；apply=True 时才写回文件。抓取失败或解析失败只报告、不改动。
     """
     entries, postfix = _load_ts_entries(ts_file_path)
     os.makedirs(REPAIR_CACHE_DIR, exist_ok=True)
 
-    changes: list[tuple[str, str, str, str]] = []
+    changes: list[dict] = []
     skipped: list[str] = []
     ok_count = 0
 
@@ -625,22 +690,53 @@ def repair_history(
 
         saved = entry.get("answer", "")
         kind = _classify_answer(saved, parsed)
-        if kind == "ok":
+        answer_change = None
+        if kind != "ok":
+            answer_change = (kind, saved, parsed)
+            entry["answer"] = parsed
+
+        # 线索修复：仅当详情页能 DOM 提取到 5 个线索词且已存也是 5 个时逐项对比
+        clue_fixes: list[tuple[str, str, str]] = []
+        parsed_clues = _parse_clues_from_dom(BeautifulSoup(html, "html.parser"))
+        saved_clues = entry.get("clues", [])
+        if len(parsed_clues) == 5 and len(saved_clues) == 5:
+            new_clues = list(saved_clues)
+            for i, (old_c, new_c) in enumerate(zip(saved_clues, parsed_clues)):
+                kind_c = _classify_answer(old_c, new_c)
+                if kind_c == "ok":
+                    continue
+                new_clues[i] = new_c
+                clue_fixes.append((kind_c, old_c, new_c))
+            if clue_fixes:
+                entry["clues"] = new_clues
+
+        if answer_change is None and not clue_fixes:
             ok_count += 1
             continue
 
-        entry["answer"] = parsed
         if entry.get("clueHint"):
-            entry["clueHint"] = _repair_hint(entry["clueHint"], saved, parsed)
-        changes.append((num, kind, saved, parsed))
+            hint = entry["clueHint"]
+            if answer_change:
+                hint = _repair_hint(hint, answer_change[1], answer_change[2])
+            for _, old_c, new_c in clue_fixes:
+                hint = hint.replace(old_c, new_c)
+            entry["clueHint"] = hint
+
+        changes.append({"num": num, "answer": answer_change, "clues": clue_fixes})
 
     # 报告
     print(f"\n审计完成: 共 {len(entries)} 条，一致 {ok_count}，"
           f"建议修复 {len(changes)}，跳过 {len(skipped)}")
-    for num, kind, saved, parsed in changes:
-        print(f"\n[({_KIND_LABELS[kind]})] #{num}")
-        print(f"  旧: {saved}")
-        print(f"  新: {parsed}")
+    for ch in changes:
+        if ch["answer"]:
+            kind, old, new = ch["answer"]
+            print(f"\n[答案·{_KIND_LABELS[kind]}] #{ch['num']}")
+            print(f"  旧: {old}")
+            print(f"  新: {new}")
+        for kind, old, new in ch["clues"]:
+            print(f"\n[线索·{_KIND_LABELS[kind]}] #{ch['num']}")
+            print(f"  旧: {old}")
+            print(f"  新: {new}")
     for s in skipped:
         print(f"[跳过] {s}")
 
