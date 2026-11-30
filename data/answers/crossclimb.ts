@@ -2,6 +2,14 @@ import { GameAnswer } from "@/types/game";
 
 export const crossclimbAnswers: GameAnswer[] = [
   {
+    sequence: "#944",
+    date: "2026-11-30",
+    answer: "WILD \u2192 WIND \u2192 BIND \u2192 BEND \u2192 BEAD \u2192 BEAR \u2192 BOAR",
+    clues: ["Weather that helps fly a kite", "Join, as pages of a book", "Don't be rigid", "Piece of an abacus or a rosary", "One of three in the story of Goldilocks"],
+    clueHint: `<p>Word ladder from <strong>WILD</strong> to <strong>BOAR</strong>:<br>
+WILD → WIND → BIND → BEND → BEAD → BEAR → BOAR</p>`,
+  },
+  {
     sequence: "#943",
     date: "2026-11-29",
     answer: "WHITE \u2192 WHINE \u2192 SHINE \u2192 SHIRE \u2192 SHARE \u2192 SHALE \u2192 WHALE",
