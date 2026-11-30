@@ -5,49 +5,49 @@ export const pinpointAnswers: GameAnswer[] = [
     sequence: "#943",
     date: "2026-11-29",
     answer: "Words that come before \"board\"",
-    clues: ["Card A stiff, thick paper material made from pressed fibers.", "Key The row of keys you type on, on a computer or piano.", "Bill A large outdoor sign used for advertising.", "Skate A short board with wheels that you ride standing up.", "Back to the drawing A flat board artists and designers work on; 'back to the drawing board' means start over."],
+    clues: ["Card", "Key", "Bill", "Skate", "Back to the drawing"],
     clueHint: `<p>Here is how each clue relates to that word:<br>
-<strong>Card A stiff, thick paper material made from pressed fibers.:</strong> Card A stiff, thick paper material made from pressed fibers. relates to the answer "Words that come before "board"".<br>
-<strong>Key The row of keys you type on, on a computer or piano.:</strong> Key The row of keys you type on, on a computer or piano. relates to the answer "Words that come before "board"".<br>
-<strong>Bill A large outdoor sign used for advertising.:</strong> Bill A large outdoor sign used for advertising. relates to the answer "Words that come before "board"".<br>
-<strong>Skate A short board with wheels that you ride standing up.:</strong> Skate A short board with wheels that you ride standing up. relates to the answer "Words that come before "board"".<br>
-<strong>Back to the drawing A flat board artists and designers work on; 'back to the drawing board' means start over.:</strong> Back to the drawing A flat board artists and designers work on; 'back to the drawing board' means start over. relates to the answer "Words that come before "board"".</p>`,
+<strong>Card:</strong> Card relates to the answer "Words that come before "board"".<br>
+<strong>Key:</strong> Key relates to the answer "Words that come before "board"".<br>
+<strong>Bill:</strong> Bill relates to the answer "Words that come before "board"".<br>
+<strong>Skate:</strong> Skate relates to the answer "Words that come before "board"".<br>
+<strong>Back to the drawing:</strong> Back to the drawing relates to the answer "Words that come before "board"".</p>`,
   },
   {
     sequence: "#942",
     date: "2026-11-28",
     answer: "Parts of a submarine.",
-    clues: ["Fin The tall structure on top of a submarine, also called the sail or fin.", "Airlock A sealed chamber that lets crew move between areas at different pressures.", "Ballast tanks Tanks flooded or emptied with water to control a submarine's buoyancy.", "Periscope A tube with mirrors that lets a submerged vessel see the surface.", "Diving planes (to go underwater) Hinged control surfaces that steer a submarine up or down."],
+    clues: ["Fin", "Airlock", "Ballast tanks", "Periscope", "Diving planes (to go underwater)"],
     clueHint: `<p>Here is how each clue relates to that word:<br>
-<strong>Fin The tall structure on top of a submarine, also called the sail or fin.:</strong> Fin The tall structure on top of a submarine, also called the sail or fin. relates to the answer "Parts of a submarine.".<br>
-<strong>Airlock A sealed chamber that lets crew move between areas at different pressures.:</strong> Airlock A sealed chamber that lets crew move between areas at different pressures. relates to the answer "Parts of a submarine.".<br>
-<strong>Ballast tanks Tanks flooded or emptied with water to control a submarine's buoyancy.:</strong> Ballast tanks Tanks flooded or emptied with water to control a submarine's buoyancy. relates to the answer "Parts of a submarine.".<br>
-<strong>Periscope A tube with mirrors that lets a submerged vessel see the surface.:</strong> Periscope A tube with mirrors that lets a submerged vessel see the surface. relates to the answer "Parts of a submarine.".<br>
-<strong>Diving planes (to go underwater) Hinged control surfaces that steer a submarine up or down.:</strong> Diving planes (to go underwater) Hinged control surfaces that steer a submarine up or down. relates to the answer "Parts of a submarine.".</p>`,
+<strong>Fin:</strong> Fin relates to the answer "Parts of a submarine.".<br>
+<strong>Airlock:</strong> Airlock relates to the answer "Parts of a submarine.".<br>
+<strong>Ballast tanks:</strong> Ballast tanks relates to the answer "Parts of a submarine.".<br>
+<strong>Periscope:</strong> Periscope relates to the answer "Parts of a submarine.".<br>
+<strong>Diving planes (to go underwater):</strong> Diving planes (to go underwater) relates to the answer "Parts of a submarine.".</p>`,
   },
   {
     sequence: "#941",
     date: "2026-11-27",
-    answer: "Category: Pinpoint 941 — Different ways to score points in sports.",
-    clues: ["Try A rugby score where the ball is grounded behind the goal line", "Goal A score made by kicking or driving the ball into a target area or net", "Ace A serve the opponent cannot touch, winning the point outright in tennis", "Home run A hit that lets the batter circle all the bases and score in baseball", "Free throw (worth 1 if made) An uncontested shot from the foul line in basketball, worth one point if it goes in"],
+    answer: "Different ways to score points in sports.",
+    clues: ["Try", "Goal", "Ace", "Home run", "Free throw (worth 1 if made)"],
     clueHint: `<p>Here is how each clue relates to that word:<br>
-<strong>Try A rugby score where the ball is grounded behind the goal line:</strong> Try A rugby score where the ball is grounded behind the goal line relates to the answer "Category: Pinpoint 941 — Different ways to score points in sports.".<br>
-<strong>Goal A score made by kicking or driving the ball into a target area or net:</strong> Goal A score made by kicking or driving the ball into a target area or net relates to the answer "Category: Pinpoint 941 — Different ways to score points in sports.".<br>
-<strong>Ace A serve the opponent cannot touch, winning the point outright in tennis:</strong> Ace A serve the opponent cannot touch, winning the point outright in tennis relates to the answer "Category: Pinpoint 941 — Different ways to score points in sports.".<br>
-<strong>Home run A hit that lets the batter circle all the bases and score in baseball:</strong> Home run A hit that lets the batter circle all the bases and score in baseball relates to the answer "Category: Pinpoint 941 — Different ways to score points in sports.".<br>
-<strong>Free throw (worth 1 if made) An uncontested shot from the foul line in basketball, worth one point if it goes in:</strong> Free throw (worth 1 if made) An uncontested shot from the foul line in basketball, worth one point if it goes in relates to the answer "Category: Pinpoint 941 — Different ways to score points in sports.".</p>`,
+<strong>Try:</strong> Try relates to the answer "Different ways to score points in sports.".<br>
+<strong>Goal:</strong> Goal relates to the answer "Different ways to score points in sports.".<br>
+<strong>Ace:</strong> Ace relates to the answer "Different ways to score points in sports.".<br>
+<strong>Home run:</strong> Home run relates to the answer "Different ways to score points in sports.".<br>
+<strong>Free throw (worth 1 if made):</strong> Free throw (worth 1 if made) relates to the answer "Different ways to score points in sports.".</p>`,
   },
   {
     sequence: "#940",
     date: "2026-11-26",
     answer: "Things that are stuffed",
-    clues: ["Pillows Soft cushions filled with feathers, foam, or fiber.", "Teddy bears Plush toys packed with soft filling.", "Holiday turkey A turkey filled with seasoned bread or herb stuffing before roasting.", "You, after eating too much Feeling completely full after a big meal.", "Ravioli (w/ meat or cheese) Pasta pockets filled with meat, cheese, or vegetables."],
+    clues: ["Pillows", "Teddy bears", "Holiday turkey", "You, after eating too much", "Ravioli (w/ meat or cheese)"],
     clueHint: `<p>Here is how each clue relates to that word:<br>
-<strong>Pillows Soft cushions filled with feathers, foam, or fiber.:</strong> Pillows Soft cushions filled with feathers, foam, or fiber. relates to the answer "Things that are stuffed".<br>
-<strong>Teddy bears Plush toys packed with soft filling.:</strong> Teddy bears Plush toys packed with soft filling. relates to the answer "Things that are stuffed".<br>
-<strong>Holiday turkey A turkey filled with seasoned bread or herb stuffing before roasting.:</strong> Holiday turkey A turkey filled with seasoned bread or herb stuffing before roasting. relates to the answer "Things that are stuffed".<br>
-<strong>You, after eating too much Feeling completely full after a big meal.:</strong> You, after eating too much Feeling completely full after a big meal. relates to the answer "Things that are stuffed".<br>
-<strong>Ravioli (w/ meat or cheese) Pasta pockets filled with meat, cheese, or vegetables.:</strong> Ravioli (w/ meat or cheese) Pasta pockets filled with meat, cheese, or vegetables. relates to the answer "Things that are stuffed".</p>`,
+<strong>Pillows:</strong> Pillows relates to the answer "Things that are stuffed".<br>
+<strong>Teddy bears:</strong> Teddy bears relates to the answer "Things that are stuffed".<br>
+<strong>Holiday turkey:</strong> Holiday turkey relates to the answer "Things that are stuffed".<br>
+<strong>You, after eating too much:</strong> You, after eating too much relates to the answer "Things that are stuffed".<br>
+<strong>Ravioli (w/ meat or cheese):</strong> Ravioli (w/ meat or cheese) relates to the answer "Things that are stuffed".</p>`,
   },
   {
     sequence: "#939",
