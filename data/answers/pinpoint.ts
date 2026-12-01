@@ -2,6 +2,18 @@ import { GameAnswer } from "@/types/game";
 
 export const pinpointAnswers: GameAnswer[] = [
   {
+    sequence: "#945",
+    date: "2026-12-01",
+    answer: "Textile patterns",
+    clues: ["Houndstooth", "Herringbone", "Paisley", "Tartan (or plaid)", "Pinstripe (as in business suits)"],
+    clueHint: `<p>Here is how each clue relates to that word:<br>
+<strong>Houndstooth:</strong> Houndstooth relates to the answer "Textile patterns".<br>
+<strong>Herringbone:</strong> Herringbone relates to the answer "Textile patterns".<br>
+<strong>Paisley:</strong> Paisley relates to the answer "Textile patterns".<br>
+<strong>Tartan (or plaid):</strong> Tartan (or plaid) relates to the answer "Textile patterns".<br>
+<strong>Pinstripe (as in business suits):</strong> Pinstripe (as in business suits) relates to the answer "Textile patterns".</p>`,
+  },
+  {
     sequence: "#944",
     date: "2026-11-30",
     answer: "percussion instruments",
