@@ -2,6 +2,14 @@ import { GameAnswer } from "@/types/game";
 
 export const crossclimbAnswers: GameAnswer[] = [
   {
+    sequence: "#945",
+    date: "2026-12-01",
+    answer: "RACE \u2192 RARE \u2192 BARE \u2192 BARS \u2192 BASS \u2192 BASH \u2192 DASH",
+    clues: ["Very infrequent", "Unclothed, as hands or feet", "They're uneven or parallel for gymnasts", "Type of clef for low voices", "Hit heavily and repeatedly"],
+    clueHint: `<p>Word ladder from <strong>RACE</strong> to <strong>DASH</strong>:<br>
+RACE → RARE → BARE → BARS → BASS → BASH → DASH</p>`,
+  },
+  {
     sequence: "#944",
     date: "2026-11-30",
     answer: "WILD \u2192 WIND \u2192 BIND \u2192 BEND \u2192 BEAD \u2192 BEAR \u2192 BOAR",
