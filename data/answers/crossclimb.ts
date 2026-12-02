@@ -2,6 +2,14 @@ import { GameAnswer } from "@/types/game";
 
 export const crossclimbAnswers: GameAnswer[] = [
   {
+    sequence: "#946",
+    date: "2026-12-02",
+    answer: "GOOD \u2192 GOAD \u2192 LOAD \u2192 LEAD \u2192 LEAR \u2192 DEAR \u2192 DEAL",
+    clues: ["Provoke into doing something", "Read into memory, as a computer file", "Pencil substance that's actually made from carbon", "King in a Shakespeare tragedy", "Cherished"],
+    clueHint: `<p>Word ladder from <strong>GOOD</strong> to <strong>DEAL</strong>:<br>
+GOOD → GOAD → LOAD → LEAD → LEAR → DEAR → DEAL</p>`,
+  },
+  {
     sequence: "#945",
     date: "2026-12-01",
     answer: "RACE \u2192 RARE \u2192 BARE \u2192 BARS \u2192 BASS \u2192 BASH \u2192 DASH",
