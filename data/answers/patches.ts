@@ -2,6 +2,13 @@ import { GameAnswer } from "@/types/game";
 
 export const patchesAnswers: GameAnswer[] = [
   {
+    sequence: "#260",
+    date: "2026-12-02",
+    answer: "8 patches on an 6x6 grid",
+    clueHint: `<p>Drag the scattered patches onto the board to rebuild the hidden picture, matching edges and colors. Today's completed image: <strong>8 patches on an 6x6 grid</strong>.</p>`,
+    image: "https://pub-f7562dec8e4a49c993b8e62385d6e405.r2.dev/playpatchesonline/patches-answer-260.jpg",
+  },
+  {
     sequence: "#259",
     date: "2026-12-01",
     answer: "10 patches on an 6x6 grid",
