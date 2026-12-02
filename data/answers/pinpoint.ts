@@ -2,6 +2,18 @@ import { GameAnswer } from "@/types/game";
 
 export const pinpointAnswers: GameAnswer[] = [
   {
+    sequence: "#946",
+    date: "2026-12-02",
+    answer: "Question types",
+    clues: ["Leading", "Clarifying", "Open-Ended", "Rhetorical", "Yes-no or multiple choice"],
+    clueHint: `<p>Here is how each clue relates to that word:<br>
+<strong>Leading:</strong> Leading relates to the answer "Question types".<br>
+<strong>Clarifying:</strong> Clarifying relates to the answer "Question types".<br>
+<strong>Open-Ended:</strong> Open-Ended relates to the answer "Question types".<br>
+<strong>Rhetorical:</strong> Rhetorical relates to the answer "Question types".<br>
+<strong>Yes-no or multiple choice:</strong> Yes-no or multiple choice relates to the answer "Question types".</p>`,
+  },
+  {
     sequence: "#945",
     date: "2026-12-01",
     answer: "Textile patterns",
