@@ -2,6 +2,14 @@ import { GameAnswer } from "@/types/game";
 
 export const crossclimbAnswers: GameAnswer[] = [
   {
+    sequence: "#947",
+    date: "2026-12-03",
+    answer: "WORK \u2192 FORK \u2192 FORT \u2192 SORT \u2192 SOOT \u2192 SHOT \u2192 SHOP",
+    clues: ["Utensil used to eat pasta", "Secure military building", "Separate into their respective categories", "Residue from combustion", "___ put (track-and-field event)"],
+    clueHint: `<p>Word ladder from <strong>WORK</strong> to <strong>SHOP</strong>:<br>
+WORK → FORK → FORT → SORT → SOOT → SHOT → SHOP</p>`,
+  },
+  {
     sequence: "#946",
     date: "2026-12-02",
     answer: "GOOD \u2192 GOAD \u2192 LOAD \u2192 LEAD \u2192 LEAR \u2192 DEAR \u2192 DEAL",
