@@ -2,6 +2,13 @@ import { GameAnswer } from "@/types/game";
 
 export const miniSudokuAnswers: GameAnswer[] = [
   {
+    sequence: "#479",
+    date: "2026-12-03",
+    answer: "Mini Sudoku #479 - Solution grid",
+    clueHint: `<p>Fill the 6×6 grid so every row, column and 2×3 box contains the digits 1–6 exactly once. The completed top row is: 6, 2, 1, 3, 4, 5.</p>`,
+    grid: [[6, 2, 1, 3, 4, 5], [3, 4, 5, 6, 1, 2], [4, 5, 2, 1, 3, 6], [1, 3, 6, 5, 2, 4], [2, 6, 3, 4, 5, 1], [5, 1, 4, 2, 6, 3]],
+  },
+  {
     sequence: "#477",
     date: "2026-12-01",
     answer: "Mini Sudoku #477 - Solution grid",
