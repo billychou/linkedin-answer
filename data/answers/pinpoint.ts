@@ -2,6 +2,18 @@ import { GameAnswer } from "@/types/game";
 
 export const pinpointAnswers: GameAnswer[] = [
   {
+    sequence: "#947",
+    date: "2026-12-03",
+    answer: "things associated with Switzerland",
+    clues: ["Milk chocolate", "Square flag", "Fondue", "Political neutrality", "Multi-tool pocketknives"],
+    clueHint: `<p>Here is how each clue relates to that word:<br>
+<strong>Milk chocolate:</strong> Milk chocolate relates to the answer "things associated with Switzerland".<br>
+<strong>Square flag:</strong> Square flag relates to the answer "things associated with Switzerland".<br>
+<strong>Fondue:</strong> Fondue relates to the answer "things associated with Switzerland".<br>
+<strong>Political neutrality:</strong> Political neutrality relates to the answer "things associated with Switzerland".<br>
+<strong>Multi-tool pocketknives:</strong> Multi-tool pocketknives relates to the answer "things associated with Switzerland".</p>`,
+  },
+  {
     sequence: "#946",
     date: "2026-12-02",
     answer: "Question types",
