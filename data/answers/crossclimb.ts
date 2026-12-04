@@ -2,6 +2,14 @@ import { GameAnswer } from "@/types/game";
 
 export const crossclimbAnswers: GameAnswer[] = [
   {
+    sequence: "#948",
+    date: "2026-12-04",
+    answer: "HARD \u2192 HARE \u2192 HAVE \u2192 CAVE \u2192 CAPE \u2192 COPE \u2192 COPY",
+    clues: ["Tortoise's fabled opponent", "Possess", "Earth feature that's also a synonym for \"relent\"", "Garment fastened to a superhero's neck", "Successfully deal with difficulties"],
+    clueHint: `<p>Word ladder from <strong>HARD</strong> to <strong>COPY</strong>:<br>
+HARD → HARE → HAVE → CAVE → CAPE → COPE → COPY</p>`,
+  },
+  {
     sequence: "#947",
     date: "2026-12-03",
     answer: "WORK \u2192 FORK \u2192 FORT \u2192 SORT \u2192 SOOT \u2192 SHOT \u2192 SHOP",
