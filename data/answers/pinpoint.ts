@@ -2,6 +2,30 @@ import { GameAnswer } from "@/types/game";
 
 export const pinpointAnswers: GameAnswer[] = [
   {
+    sequence: "#949",
+    date: "2026-12-05",
+    answer: "Famous actors named \"Tom\"",
+    clues: ["Cruise", "Holland", "Hardy", "Hiddleston", "Hanks"],
+    clueHint: `<p>Here is how each clue relates to that word:<br>
+<strong>Cruise:</strong> Tom Cruise is one of Hollywood's biggest action stars.<br>
+<strong>Holland:</strong> Tom Holland plays Spider-Man in the Marvel films.<br>
+<strong>Hardy:</strong> Tom Hardy is known for "Inception", "Venom" and "The Revenant".<br>
+<strong>Hiddleston:</strong> Tom Hiddleston stars as Loki in the Marvel universe.<br>
+<strong>Hanks:</strong> Tom Hanks is the beloved star of "Forrest Gump" and "Cast Away".</p>`,
+  },
+  {
+    sequence: "#948",
+    date: "2026-12-04",
+    answer: "Words that come before 'point'",
+    clues: ["Starting", "Turning", "Data", "Decimal", "Get to the (say your main idea)"],
+    clueHint: `<p>Here is how each clue relates to that word:<br>
+<strong>Starting:</strong> A "starting point" is the place or moment something begins.<br>
+<strong>Turning:</strong> A "turning point" is a decisive moment that changes everything.<br>
+<strong>Data:</strong> A "data point" is a single piece of measured information.<br>
+<strong>Decimal:</strong> A "decimal point" separates the whole number from the fraction.<br>
+<strong>Get to the (say your main idea):</strong> To "get to the point" means to state your main idea directly.</p>`,
+  },
+  {
     sequence: "#947",
     date: "2026-12-03",
     answer: "things associated with Switzerland",
