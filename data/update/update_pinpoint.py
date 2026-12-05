@@ -367,8 +367,12 @@ def _parse_answer(html: str) -> str | None:
     """
     从详情页 HTML 解析 Answer 文本。
 
-    优先使用 DOM 结构化提取，兼容三代页面格式:
-      1a. 新格式:   <h3>🏁 Category: Pinpoint #N</h3> 后第一个 <p> 内的 <strong>
+    优先使用 DOM 结构化提取，兼容四代页面格式:
+      0.  2026-12 新格式: 答案在 "Click to reveal" 折叠组件内
+          <details id="todays-answer">…<div id="todays-answer-content">…<p>答案</p>
+          （此版式下 "Category: Pinpoint N" 变成独立段落，其后紧跟 AI 解说
+          长文，1a/1b/全文正则等旧路径都会把解说文本吞进来，故最高优先）
+      1a. 旧新格式: <h3>🏁 Category: Pinpoint #N</h3> 后第一个 <p> 内的 <strong>
       1b. 旧格式A:  <h3>✅ Category: Pinpoint 721 — Things seen at a beach</h3>
                     （答案直接跟在标题内的期号后面）
       2.  旧格式B:  <p><strong>Category: Pinpoint 673</strong> Words that come after "prime"</p>
@@ -376,6 +380,17 @@ def _parse_answer(html: str) -> str | None:
     DOM 提取失败时再退回到全文正则（收紧了截断标记）。
     """
     soup = BeautifulSoup(html, "html.parser")
+
+    # 方案0 (2026-12 新格式): 结构化答案盒，文本干净且不含解说
+    answer_box = soup.find(id="todays-answer-content") or soup.find(
+        "details", id="todays-answer"
+    )
+    if answer_box:
+        para = answer_box.find("p")
+        if para:
+            candidate = _clean_answer(para.get_text(" ", strip=True))
+            if candidate and len(candidate) <= MAX_ANSWER_LEN:
+                return candidate
 
     # 方案1: Category 标题
     for heading in soup.find_all(["h1", "h2", "h3", "h4"]):
