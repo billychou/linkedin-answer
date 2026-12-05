@@ -2,6 +2,14 @@ import { GameAnswer } from "@/types/game";
 
 export const crossclimbAnswers: GameAnswer[] = [
   {
+    sequence: "#949",
+    date: "2026-12-05",
+    answer: "DUKE \u2192 DUNE \u2192 DANE \u2192 DARE \u2192 DARN \u2192 EARN \u2192 EARL",
+    clues: ["Wind-formed hill of sand", "Resident of Copenhagen, say", "\"Don't you ___!\" (\"You'd better not do that!\")", "Mend a hole in, or an exclamation of disappointment", "Deservedly get, as money for doing work"],
+    clueHint: `<p>Word ladder from <strong>DUKE</strong> to <strong>EARL</strong>:<br>
+DUKE → DUNE → DANE → DARE → DARN → EARN → EARL</p>`,
+  },
+  {
     sequence: "#948",
     date: "2026-12-04",
     answer: "HARD \u2192 HARE \u2192 HAVE \u2192 CAVE \u2192 CAPE \u2192 COPE \u2192 COPY",
